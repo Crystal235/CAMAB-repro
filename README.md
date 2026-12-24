@@ -14,9 +14,6 @@ Pan et al., *Findings of ACL 2026*, [arXiv:2506.19977](https://arxiv.org/abs/250
 代码基于官方仓库 [pd90506/camab](https://github.com/pd90506/camab)（MIT）：
 `llmexp/` 为官方包的副本并加入了本地 Qwen / 4-bit 适配，`repro/` 与 `ours/` 为本项目新增。
 
-完整实验报告见 [`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md)，
-全部数据表与复现记录见 [`docs/REPRO_RESULTS.md`](docs/REPRO_RESULTS.md)。
-
 ---
 
 ## 主要结果
@@ -39,7 +36,6 @@ Pan et al., *Findings of ACL 2026*, [arXiv:2506.19977](https://arxiv.org/abs/250
   LOO 同档的质量；配对 bootstrap 下 MAB 在 hotpot/cnn 全 k 显著优于 SHAP，在 cnn 上
   LOO 于 k1/k3 显著更好（k5 打平），tydi 上两者基本打平。
 - hotpot 的 `max_segments=20 / 60` 与 n=20 pilot 量级一致。
-- cnn / tydi 的完整表与配对 bootstrap 见 [`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md) §3.1.2。
 
 ### 2. 早停（hotpot n=100，100 条完整 40 轮轨迹）
 
@@ -106,14 +102,6 @@ Pan et al., *Findings of ACL 2026*, [arXiv:2506.19977](https://arxiv.org/abs/250
 │   ├── eval_compression.py      # answer_hit / SQuAD-F1 / BERTScore / 配对 bootstrap
 │   ├── plot_compression.py      # Pareto 图
 │   └── run_exp_b.sh             # 修剪实验一键脚本（build / attr / gen / eval / plot）
-├── docs/
-│   ├── EXPERIMENT_REPORT.md     # 实验报告（问题简述 / 模型介绍 / 三实验 / 总结）
-│   └── REPRO_RESULTS.md         # 复现详表：全部 block、配对 bootstrap、产物清单
-├── output/                      # 随仓库提交的精选结果（大文件见下方说明）
-│   ├── results/                 # 各方法指标 CSV
-│   ├── summaries/               # summarize.py 输出 JSON
-│   ├── ours/                    # 早停汇总、修剪指标与 Pareto 图
-│   └── test_data/               # seed=42 采样得到的共享样本
 ├── requirements.txt
 ├── setup.py
 └── LICENSE

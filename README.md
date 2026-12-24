@@ -239,8 +239,6 @@ bash ours/run_exp_b.sh plot               # Pareto 图
 ```
 
 - 官方代码：<https://github.com/pd90506/camab>
-- 实验报告：[`docs/EXPERIMENT_REPORT.md`](docs/EXPERIMENT_REPORT.md)
-- 复现详表：[`docs/REPRO_RESULTS.md`](docs/REPRO_RESULTS.md)
 
 ## License
 

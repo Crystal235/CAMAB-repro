@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# M1 pilot: hotpot, max_segments<=40, n samples, n_perturb=40, 4 explainers, local Qwen.
+# Usage: [CAMAB_LOAD_IN_4BIT=1] [CUDA_ID=0] [N=20] [NPERT=40] bash repro/run_pilot.sh
+set -u
+cd "$(dirname "$0")/.."
+PY=${PY:-python}
+export CAMAB_LOAD_IN_4BIT=${CAMAB_LOAD_IN_4BIT:-1}
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+CUDA_ID=${CUDA_ID:-0}
+N=${N:-20}
+NPERT=${NPERT:-40}
+MAXSEG=${MAXSEG:-40}
+MODEL_PATH=${MODEL_PATH:-Qwen/Qwen2.5-7B-Instruct}
+DATASET=${DATASET:-hotpot}
+METHODS=${METHODS:-"mab loo shap random"}
+mkdir -p logs
+for exp in $METHODS; do
+  log="logs/${DATASET}_${exp}_n${N}_it${NPERT}_max${MAXSEG}.log"
+  echo "[$(date)] start $exp -> $log"
+  $PY llmexp/experiments/run_evaluation.py \
+     --explainer "$exp" --dataset_name "$DATASET" --model local_qwen \
+     --local_model_path "$MODEL_PATH" \
+     --n_sample "$N" --n_perturb "$NPERT" --max_segments "$MAXSEG" \
+     --mode both --cuda_id "$CUDA_ID" > "$log" 2>&1
+  echo "[$(date)] done $exp exit=$?"
+done
+echo "[$(date)] ALL DONE"

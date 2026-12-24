@@ -1,0 +1,43 @@
+{
+  "dataset": "hotpot",
+  "n": 100,
+  "max_seg": 60,
+  "drop_empty_idx": [],
+  "summary": {
+    "mab": {
+      "file": "local_qwen_hotpot_mab_iter_40_n100_max60.csv",
+      "n": 100,
+      "n_raw": 100,
+      "n_dropped_empty": 0,
+      "dropped_idx": [],
+      "n_calls": [
+        40
+      ],
+      "attr_time_mean": 18.882616164684297,
+      "log_prob_drop_k1": {
+        "mean": -0.5337569461611565,
+        "se": 0.047206275289468476
+      },
+      "log_prob_drop_k3": {
+        "mean": -0.760090461721993,
+        "se": 0.06138534908289166
+      },
+      "log_prob_drop_k5": {
+        "mean": -0.8102637915080413,
+        "se": 0.0625708024139027
+      },
+      "bertscore_k1": {
+        "mean": 0.5194465377926827,
+        "se": 0.021507102253269732
+      },
+      "bertscore_k3": {
+        "mean": 0.40230211410671474,
+        "se": 0.01826999050166467
+      },
+      "bertscore_k5": {
+        "mean": 0.3882835934311151,
+        "se": 0.01773500955546583
+      }
+    }
+  }
+}

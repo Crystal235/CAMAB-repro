@@ -1,0 +1,25 @@
+# Core ML
+torch>=2.0.0
+transformers>=4.30.0
+accelerate>=0.20.0
+datasets>=2.10.0
+bitsandbytes>=0.40      # 4-bit NF4 loading (CAMAB_LOAD_IN_4BIT=1)
+
+# Data & evaluation
+numpy
+pandas
+scipy
+bert_score
+scikit-learn
+matplotlib              # Pareto plots (ours/plot_compression.py)
+tqdm
+
+# Explainability
+shap
+
+# Data processing (tydi dataset)
+spacy                   # + python -m spacy download en_core_web_sm
+
+# Only needed for the original Together-API / ContextCite paths (not used by local_qwen runs)
+together
+context-cite
